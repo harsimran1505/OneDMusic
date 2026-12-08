@@ -1163,3 +1163,486 @@ p {
         align-items: flex-start;
     }
 }
+
+/* ---------- Scroll Progress Bar ---------- */
+.od-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--od-gradient);
+    z-index: 1050;
+    transition: width 0.08s linear;
+    box-shadow: 0 0 10px rgba(192, 38, 211, 0.7);
+}
+
+/* ---------- Band Members Spotlight ---------- */
+.members-spotlight {
+    margin-top: 26px;
+    margin-bottom: 30px;
+}
+
+.members-spotlight__label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--od-primary);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.member-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.member-tab {
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--od-border);
+    background: var(--od-surface);
+    color: var(--od-text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--od-transition);
+}
+
+.member-tab:hover,
+.member-tab.active {
+    background: var(--od-gradient);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: var(--od-shadow-glow);
+}
+
+.member-panel {
+    background: var(--od-surface);
+    border: 1px solid var(--od-border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    transition: var(--od-transition);
+}
+
+.member-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.member-panel__header h5 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    margin: 0;
+    color: var(--od-text);
+}
+
+.member-panel__role {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--od-primary);
+    background: rgba(109, 40, 217, 0.1);
+    padding: 3px 10px;
+    border-radius: 50px;
+}
+
+.member-panel p {
+    font-size: 14px;
+    margin: 0;
+    color: var(--od-muted);
+}
+
+/* ---------- Track Toolbar & Like Button ---------- */
+.track-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.track-search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.track-search-wrap i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--od-muted);
+    font-size: 14px;
+}
+
+.track-search-input {
+    width: 100%;
+    padding: 11px 16px 11px 40px;
+    border-radius: 50px;
+    border: 1px solid var(--od-border);
+    background: var(--od-surface);
+    font-size: 14px;
+    color: var(--od-text);
+    outline: none;
+    transition: var(--od-transition);
+}
+
+.track-search-input:focus {
+    border-color: var(--od-primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.1);
+}
+
+.track-filter-fav {
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--od-border);
+    background: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--od-text);
+    cursor: pointer;
+    transition: var(--od-transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.track-filter-fav.active,
+.track-filter-fav:hover {
+    background: var(--od-gradient);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.track-meta-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.track-like-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(109, 40, 217, 0.15);
+    background: #ffffff;
+    color: var(--od-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--od-transition);
+    font-size: 13px;
+}
+
+.track-like-btn:hover {
+    color: #e11d48;
+    border-color: rgba(225, 29, 72, 0.35);
+    transform: scale(1.08);
+}
+
+.track-like-btn.liked {
+    background: #fff1f2;
+    color: #e11d48;
+    border-color: #fda4af;
+}
+
+/* ---------- Floating Mini Audio Player ---------- */
+.od-mini-player {
+    position: fixed;
+    bottom: 20px;
+    left: 24px;
+    z-index: 995;
+    background: rgba(17, 12, 34, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #ffffff;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+    transform: translateY(130%);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--od-transition);
+    max-width: calc(100vw - 96px);
+}
+
+.od-mini-player.visible {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.od-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+    width: 18px;
+    flex-shrink: 0;
+}
+
+.od-eq span {
+    display: block;
+    width: 3px;
+    background: var(--od-accent);
+    border-radius: 2px;
+    height: 6px;
+}
+
+.od-mini-player.playing .od-eq span:nth-child(1) { animation: eqBounce 0.7s infinite ease-in-out; }
+.od-mini-player.playing .od-eq span:nth-child(2) { animation: eqBounce 0.55s infinite ease-in-out 0.15s; }
+.od-mini-player.playing .od-eq span:nth-child(3) { animation: eqBounce 0.8s infinite ease-in-out 0.3s; }
+
+@keyframes eqBounce {
+    0%, 100% { height: 5px; }
+    50% { height: 18px; }
+}
+
+.od-mini-player__info {
+    min-width: 120px;
+    max-width: 210px;
+}
+
+.od-mini-player__label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: #d8b4fe;
+    display: block;
+    font-weight: 700;
+}
+
+.od-mini-player__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+.od-mini-player__controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.od-mini-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    transition: var(--od-transition);
+}
+
+.od-mini-btn:hover {
+    background: var(--od-gradient);
+}
+
+.od-mini-btn--play {
+    background: var(--od-gradient);
+    width: 38px;
+    height: 38px;
+}
+
+/* ---------- Event Card Action ---------- */
+.event-remind-btn {
+    margin-top: 12px;
+    padding: 7px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--od-border);
+    background: var(--od-surface);
+    color: var(--od-primary);
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    transition: var(--od-transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.event-remind-btn:hover,
+.event-remind-btn.saved {
+    background: var(--od-gradient);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+/* ---------- Discography Controls & Tracklist Modal ---------- */
+.disco-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.disco-filters {
+    margin-bottom: 0;
+}
+
+.disco-search-input {
+    width: 100%;
+    max-width: 360px;
+    padding: 11px 18px 11px 42px;
+    border-radius: 50px;
+    border: 1px solid var(--od-border);
+    background: var(--od-surface);
+    font-size: 14px;
+    outline: none;
+    transition: var(--od-transition);
+}
+
+.disco-search-input:focus {
+    border-color: var(--od-primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.1);
+}
+
+.album-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.album-tracklist-btn {
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: none;
+    background: var(--od-gradient);
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--od-transition);
+}
+
+.album-tracklist-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--od-shadow-glow);
+}
+
+.od-tracklist-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.od-tracklist-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--od-surface);
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--od-text);
+}
+
+.od-tracklist-list li span.tl-dur {
+    font-size: 12px;
+    color: var(--od-muted);
+}
+
+/* ---------- Ticket Price Summary & Contact Extras ---------- */
+.od-price-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--od-surface);
+    border: 1px solid var(--od-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+}
+
+.od-price-summary strong {
+    font-size: 20px;
+    color: var(--od-primary);
+}
+
+.inquiry-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.inquiry-pill {
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--od-border);
+    background: var(--od-surface);
+    color: var(--od-text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--od-transition);
+}
+
+.inquiry-pill.active,
+.inquiry-pill:hover {
+    background: var(--od-gradient);
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.copy-btn {
+    margin-left: 8px;
+    border: none;
+    background: rgba(109, 40, 217, 0.1);
+    color: var(--od-primary);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--od-transition);
+}
+
+.copy-btn:hover {
+    background: var(--od-primary);
+    color: #ffffff;
+}
+
